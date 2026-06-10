@@ -1,8 +1,8 @@
 # Competition Task Context
 
-This repository corresponds to the intelligent rescue event in the "Intelligence+" track of the 2025 China College Student Engineering Practice and Innovation Ability Competition.
+This repo is about the intelligent rescue event from the "Intelligence+" track of the 2025 China College Student Engineering Practice and Innovation Ability Competition. This file gives you the competition context so the robot control code, actuator choices, and mechanical structure actually make sense.
 
-本文件用于说明赛题背景，帮助读者理解机器人控制代码、执行机构和机械结构为什么这样组织。它不是官方规则替代文本；正式比赛仍以组委会发布文件和现场说明为准。
+It's not a replacement for the official rules — when it comes to actual matches, the organizing committee's published documents and on-site instructions always take precedence.
 
 Referenced rule documents:
 
@@ -13,18 +13,16 @@ Referenced rule documents:
 
 ## Task Summary
 
-The intelligent rescue task asks each team to design and build one rescue robot. Two teams compete in the same field at the same time. Each robot starts from its own starting zone, collects rescue targets from the field, and transfers as many valid targets as possible into its own safety zone.
+The intelligent rescue task asks each team to design and build one rescue robot. Two teams compete on the same field at the same time. Each robot starts from its own starting zone, grabs rescue targets from the field, and tries to get as many valid targets as possible into its own safety zone.
 
-智能救援赛项要求参赛队自主设计并制作一台救援机器人。比赛中两队机器人同场运行，在保护自身、避免违规碰撞和干扰的前提下，把尽可能多的救援目标转移到本方安全区。
+Sounds simple, right? It's really not just "drive over to a ball." Here's what's actually involved:
 
-The task is not just "drive to a ball". It combines:
-
-- perception: identifying target color and approximate position;
-- motion: fast movement, turning, approaching, retreating, and obstacle handling;
+- perception: figuring out target colors and roughly where they are;
+- motion: moving fast, turning, approaching, backing off, dealing with obstacles;
 - collection: gathering targets without using a robotic-arm grasping method;
 - transfer and release: carrying or guiding targets into the safety zone;
-- robustness: surviving contact, collision, overturning risk, and repeated field resets;
-- mode control: autonomous start, then optional remote control after the required autonomous condition is met.
+- robustness: taking hits, surviving collisions, not flipping over, handling repeated field resets;
+- mode control: starting autonomously, then optionally switching to remote control once the required autonomous condition is met.
 
 ## Field And Targets
 
@@ -37,7 +35,7 @@ The task is not just "drive to a ball". It combines:
 | Preliminary targets | 14 balls, about `phi 40 mm` and `3-10 g`: 4 red ordinary, 4 blue ordinary, 4 black core, and 2 yellow dangerous targets. |
 | Final targets | Quantity, shape, color, weight, size, and placement are announced on site. Rule limits allow abstract geometry up to about `140 mm` diameter and `800 g`. |
 
-The preliminary field can be understood as this task shape:
+The preliminary field looks roughly like this:
 
 ```mermaid
 flowchart TB
@@ -60,17 +58,17 @@ flowchart TB
 
 ## Scoring Logic
 
-The scoring rules explain several software and mechanical design choices:
+The scoring rules are a big reason why we made certain software and mechanical design choices. Here's what mattered:
 
-- Autonomous transfer is heavily rewarded: one target completed in fully autonomous mode is worth four times the corresponding autonomous plus remote score.
-- In autonomous plus remote mode, switching to remote control before autonomously completing one ordinary target makes the score invalid.
+- Autonomous transfer is heavily rewarded: one target completed in fully autonomous mode is worth four times the corresponding autonomous plus remote score. That's a massive incentive.
+- In autonomous plus remote mode, if you switch to remote before autonomously completing one ordinary target, your score is invalid. So you can't just skip the autonomous part.
 - In autonomous plus remote mode, ordinary targets are worth 5 points, core targets 10 points, and dangerous targets 15 points.
-- Moving an opponent's ordinary target into your own safety zone causes a deduction. Moving your own target into the opponent's safety zone gives the opponent credit.
+- Moving an opponent's ordinary target into your own safety zone causes a deduction. Moving your own target into the opponent's safety zone gives the opponent credit. (This one bit us during testing — you really have to keep track of target ownership.)
 - Targets ejected from the safety zone do not score.
 - Entering or pressing onto the opponent's safety zone causes deductions.
 - Malicious attack can make the round score zero, especially when the opponent has not touched any rescue target, is overturned or unrecovered, or all targets have already been moved.
 
-At the event level, the preliminary score combines task documentation, creative design, and on-site preliminary performance. The final score combines the on-site innovation practice session and the on-site final run. This is why the repository keeps both software/control notes and mechanical CAD artifacts: the project was judged as an integrated engineering system, not only as source code.
+At the event level, the preliminary score combines task documentation, creative design, and on-site preliminary performance. The final score combines the on-site innovation practice session and the on-site final run. That's why this repo has both software/control notes and mechanical CAD files — the project was judged as an integrated engineering system, not just source code.
 
 ## Engineering Constraints
 
@@ -94,4 +92,104 @@ At the event level, the preliminary score combines task documentation, creative 
 | `hardware/cad/` | Mechanical parts related to the collection/release path and robot body. Mechanical fabrication and bring-up were mainly handled by 王朔 and 张家毓. |
 | `docs/system-architecture.md` | Higher-level control and data-flow notes. |
 
-In short, the code is a competition robot integration script rather than a desktop demo. Its structure reflects the pressure of a three-minute field run: initialize hardware quickly, complete the required autonomous ordinary-target transfer, then keep the robot controllable and mechanically recoverable for the rest of the match.
+In short, the code is a competition robot integration script, not a desktop demo. Its structure reflects the pressure of a three-minute field run: initialize hardware quickly, complete the required autonomous ordinary-target transfer, then keep the robot controllable and mechanically recoverable for the rest of the match. That's honestly what the whole codebase is optimized for.
+
+---
+
+# 中文版本
+
+## 赛题背景
+
+这个仓库对应的是 2025 年中国大学生工程实践与创新能力大赛"智能+"赛道的智能救援赛项。这个文件主要是帮你理解赛题背景——知道了赛题，再回头看机器人控制代码、执行机构和机械结构的设计思路，就不会觉得莫名其妙了。
+
+这不是官方规则的替代品。正式比赛还是以组委会发布的文件和现场说明为准。
+
+参考规则文件：
+
+- `附件2-1-2025年中国大学生工创大赛智能+赛道命题与运行(发布).pdf`
+- `附件2-2-2025年中国大学生工创大赛智能+赛道评分与规则(发布).pdf`
+- `附件2：智能+赛道命题规则.pdf`
+- `2025年中国大学生工程实践与创新能力大智能+赛道竞赛过程解析.pdf`
+
+## 赛题概述
+
+智能救援赛项要求每支队伍自主设计并制作一台救援机器人。比赛时两队机器人在同一块场地上同时运行，各自从起始区出发，从场地上收集救援目标，把尽可能多的有效目标转移到本方安全区。
+
+听起来简单？实际上真不只是"把车开过去捡个球"。它涉及的东西挺多的：
+
+- 感知：识别目标颜色、判断大概位置；
+- 运动：快速移动、转弯、靠近、后退、处理障碍物；
+- 收集：不用机械臂抓取的方式把目标收进来；
+- 转移和释放：把目标带进或推进安全区；
+- 鲁棒性：扛得住碰撞、有翻车风险、场地会反复重置；
+- 模式控制：先自主启动，满足条件之后可以切遥控。
+
+## 场地与目标
+
+| 项目 | 规则要点 |
+|---|---|
+| 场地 | 约 `2400 mm x 2400 mm`，四周有防护围墙。 |
+| 区域 | 每边有一个起始区和一个长方形安全区。红蓝方由抽签决定。 |
+| 安全区围栏 | 围栏截面为三角形，这样目标可以从外面推进去，不太容易滚出来。 |
+| 目标类型 | 普通目标、核心目标和危险目标。普通目标分属红蓝双方；核心和危险目标是共享目标。 |
+| 预赛目标 | 14 个球，约 `phi 40 mm`，`3-10 g`：4 个红色普通、4 个蓝色普通、4 个黑色核心、2 个黄色危险目标。 |
+| 决赛目标 | 数量、形状、颜色、重量、尺寸和放置方式现场公布。规则允许的最大范围约 `140 mm` 直径、`800 g`。 |
+
+预赛场地大致可以理解为这样的布局：
+
+```mermaid
+flowchart TB
+  R["Red safety zone"] --- C["Central target cluster"]
+  C --- B["Blue safety zone"]
+  L["Starting zone"] --- C --- Rt["Starting zone"]
+```
+
+## 比赛流程
+
+1. 抽签决定场地、出场顺序、目标颜色和比赛次序。
+2. 每队最多派两名队员上场调试机器人。预赛规则给了 3 分钟的调试时间。
+3. 调试结束后，机器人放入起始区，之后不能再碰。
+4. 机器人必须自主启动，并在规定时间内离开起始区。
+5. 第一个完成的目标必须是普通目标，由机器人自主送入本方安全区。
+6. 满足这个条件后，机器人可以继续收集普通、核心和危险目标。可以使用遥控，但一旦使用无线遥控，本轮运行模式就变成了"自主+遥控"。
+7. 机器人一次可以转移任意数量、任意类型的目标。
+8. 机器人不能进入对方安全区。两个机器人接触超过 10 秒，会被分开并放回各自起始区，比赛计时继续。
+9. 预赛运行时间 3 分钟。时间到或所有目标都已进入安全区，比赛结束。
+
+## 计分逻辑
+
+计分规则直接影响了我们的很多软件和机械设计决策。下面这几条尤其关键：
+
+- 纯自主转移得分非常高：完全自主模式下完成一个目标的得分，是"自主+遥控"模式下对应分数的四倍。这个激励太大了，不可能忽略。
+- "自主+遥控"模式下，如果在自主完成一个普通目标之前就切了遥控，得分判无效。所以不能跳过自主阶段。
+- "自主+遥控"模式下，普通目标 5 分，核心目标 10 分，危险目标 15 分。
+- 把对方的普通目标送入本方安全区会扣分。把本方目标送入对方安全区，给对方加分。（调试的时候吃过这个亏——真的得时刻注意目标归属。）
+- 从安全区弹出来的目标不计分。
+- 进入或压到对方安全区会扣分。
+- 恶意攻击可能导致本轮零分，尤其是对方还没碰过任何救援目标、被推翻无法恢复、或者所有目标已经转移完毕的情况。
+
+现场层面，预赛成绩由任务文档、创意设计和现场预赛表现组成。决赛成绩由现场创新实践环节和决赛运行表现组成。这就是为什么仓库里既有软件控制文档也有机械 CAD 文件——项目是作为整体工程系统来评审的，不只看代码。
+
+## 工程约束
+
+| 约束 | 对设计的影响 |
+|---|---|
+| 最大重量约 `1.5 kg` | 机构和电池布局要紧凑。 |
+| 最大起始尺寸约 `300 mm x 300 mm`，高度约 `200 mm` | 收集和释放机构必须能折叠或收进起始包络内。 |
+| 比赛中不能更换部件 | 代码和机构要能撑住连续多轮，不能中途修。 |
+| 同场碰撞 | 底盘、支架、走线和传感器需要基本的抗冲击保护。 |
+| 不允许危险机构、电子干扰、强光、激光、烟雾、裸露尖锐或高速结构 | 执行机构必须在比赛安全范围内。 |
+| 收集目标不能用机械臂抓取 | 设计偏向吸入、滚动、引导、存储和释放，而不是用臂抓取。 |
+
+## 代码和赛题的对应关系
+
+| 仓库内容 | 比赛中的作用 |
+|---|---|
+| `src/robot_control.py` | 树莓派主控脚本：GPIO、PWM、I2C 陀螺仪、串口/手柄输入、电机控制、吸入/释放执行机构、自主/手动模式切换、联调。 |
+| `src/robot_control.py` 中的视觉/OpenCV 代码 | 自主阶段用的摄像头目标识别和位置估计。视觉感知部分主要由苏玉轩编写。 |
+| 吸入、风扇、滚轮和释放逻辑 | 负责收集救援小球、保持住、然后朝安全区方向释放。 |
+| 红蓝边切换和颜色阈值 | 对应抽签决定场地边和目标颜色的差异。 |
+| `hardware/cad/` | 收集/释放路径和机器人本体的机械零件。机械结构制作和调试主要由王朔和张家毓负责。 |
+| `docs/system-architecture.md` | 更高层的控制和数据流说明。 |
+
+简单来说，这份代码是竞赛机器人的集成脚本，不是桌面演示。它的结构是三分钟比赛压力下的产物：快速初始化硬件、完成必需的自主普通目标转移、然后在剩下的时间里保持机器人可控、机构可恢复。说实话，整个代码库都是在为这件事服务。

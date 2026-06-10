@@ -13,11 +13,11 @@ import serial
 from picamera2 import Picamera2, Preview
 import glob
 import os
+import sys
+import subprocess
 import threading
 import json
-import os
 import smbus2
-import time
 import math
 import struct
 from gpiozero import Device #最后两个是专门用来配配置引脚库的
@@ -1447,7 +1447,10 @@ if test_part == False:
         
         
         known_diameter=0.04
-        calibration_data = np.load('/home/smartcar/下载/camera_calibration.npz')
+        # NOTE: 原竞赛环境路径为 /home/smartcar/下载/camera_calibration.npz
+        # 公开版本改为相对路径，标定文件应放在项目根目录的 calibration/ 文件夹下
+        _calib_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'calibration', 'camera_calibration.npz')
+        calibration_data = np.load(_calib_path)
         camera_matrix = calibration_data['camera_matrix']
         dist_coeffs = calibration_data['dist_coeffs']
         time.sleep(0.1)

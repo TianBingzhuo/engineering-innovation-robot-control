@@ -6,6 +6,10 @@ venv/
 *.log
 *.tmp
 *.bak
+*.orig
+*.swp
+*.swo
+*~
 *.db
 *.sqlite
 *.mp4
@@ -16,6 +20,9 @@ venv/
 *.docx
 *.pptx
 *.pdf
+.DS_Store
+Thumbs.db
+.env
 raw/
 private/
 evidence/
