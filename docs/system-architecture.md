@@ -24,7 +24,7 @@ The rescue rules directly shaped how we organized the control architecture. Here
 1. The robot has to start on its own — no remote control allowed at the beginning.
 2. The first valid target must be an ordinary target, moved into your own safety zone autonomously.
 3. After that's done, the operator can jump in with remote or manual assistance, but the whole run is then scored as autonomous plus remote.
-4. Fast recovery matters because the match is short, two robots share the field, and contact can force a reset back to the starting zone. That 10-second collision rule is no joke.
+4. Fast recovery matters because the match is short, two robots share the field, and contact can force a reset back to the starting zone under the 10-second collision rule.
 
 ```mermaid
 stateDiagram-v2
@@ -82,7 +82,7 @@ flowchart LR
 1. 机器人必须自主启动——开局不允许遥控。
 2. 第一个有效目标必须是普通目标，由机器人自主送入本方安全区。
 3. 满足这个条件后，操作员可以接管遥控或手动辅助，但本轮运行会被按"自主+遥控"模式计分。
-4. 快速恢复很重要——比赛时间短、两台机器人共享场地、碰撞可能触发重置回起始区。10 秒碰撞规则真不是闹着玩的。
+4. 快速恢复很重要：比赛时间短、两台机器人共享场地，碰撞达到 10 秒可能触发重置回起始区。
 
 ```mermaid
 stateDiagram-v2

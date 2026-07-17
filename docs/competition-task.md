@@ -15,7 +15,7 @@ Referenced rule documents:
 
 The intelligent rescue task asks each team to design and build one rescue robot. Two teams compete on the same field at the same time. Each robot starts from its own starting zone, grabs rescue targets from the field, and tries to get as many valid targets as possible into its own safety zone.
 
-Sounds simple, right? It's really not just "drive over to a ball." Here's what's actually involved:
+The scoring task involves more than driving toward a target. The robot must distinguish target types, preserve ownership information, and coordinate autonomous and operator-assisted phases:
 
 - perception: figuring out target colors and roughly where they are;
 - motion: moving fast, turning, approaching, backing off, dealing with obstacles;
@@ -63,7 +63,7 @@ The scoring rules are a big reason why we made certain software and mechanical d
 - Autonomous transfer is heavily rewarded: one target completed in fully autonomous mode is worth four times the corresponding autonomous plus remote score. That's a massive incentive.
 - In autonomous plus remote mode, if you switch to remote before autonomously completing one ordinary target, your score is invalid. So you can't just skip the autonomous part.
 - In autonomous plus remote mode, ordinary targets are worth 5 points, core targets 10 points, and dangerous targets 15 points.
-- Moving an opponent's ordinary target into your own safety zone causes a deduction. Moving your own target into the opponent's safety zone gives the opponent credit. (This one bit us during testing — you really have to keep track of target ownership.)
+- Moving an opponent's ordinary target into your own safety zone causes a deduction. Moving your own target into the opponent's safety zone gives the opponent credit, so target ownership must remain explicit throughout the run.
 - Targets ejected from the safety zone do not score.
 - Entering or pressing onto the opponent's safety zone causes deductions.
 - Malicious attack can make the round score zero, especially when the opponent has not touched any rescue target, is overturned or unrecovered, or all targets have already been moved.
@@ -92,7 +92,7 @@ At the event level, the preliminary score combines task documentation, creative 
 | `hardware/cad/` | Mechanical parts related to the collection/release path and robot body. Mechanical fabrication and bring-up were mainly handled by 王朔 and 张家毓. |
 | `docs/system-architecture.md` | Higher-level control and data-flow notes. |
 
-In short, the code is a competition robot integration script, not a desktop demo. Its structure reflects the pressure of a three-minute field run: initialize hardware quickly, complete the required autonomous ordinary-target transfer, then keep the robot controllable and mechanically recoverable for the rest of the match. That's honestly what the whole codebase is optimized for.
+In short, the code is a competition robot integration script, not a desktop demo. Its structure reflects the constraints of a three-minute field run: initialize hardware quickly, complete the required autonomous ordinary-target transfer, then keep the robot controllable and mechanically recoverable for the rest of the match.
 
 ---
 
@@ -192,4 +192,4 @@ flowchart TB
 | `hardware/cad/` | 收集/释放路径和机器人本体的机械零件。机械结构制作和调试主要由王朔和张家毓负责。 |
 | `docs/system-architecture.md` | 更高层的控制和数据流说明。 |
 
-简单来说，这份代码是竞赛机器人的集成脚本，不是桌面演示。它的结构是三分钟比赛压力下的产物：快速初始化硬件、完成必需的自主普通目标转移、然后在剩下的时间里保持机器人可控、机构可恢复。说实话，整个代码库都是在为这件事服务。
+简单来说，这份代码是竞赛机器人的集成脚本，不是桌面演示。它围绕三分钟比赛的实际约束组织：快速初始化硬件、完成必需的自主普通目标转移，并在剩余时间内保持机器人可控、机构可恢复。
