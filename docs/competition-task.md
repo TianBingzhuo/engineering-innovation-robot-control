@@ -1,10 +1,10 @@
 # Competition Task Context
 
-This repo is about the intelligent rescue event from the "Intelligence+" track of the 2025 China College Student Engineering Practice and Innovation Ability Competition. This file gives you the competition context so the robot control code, actuator choices, and mechanical structure actually make sense.
+Our team competed in Intelligent Rescue at the 10th Hebei provincial event. [Hebei University of Technology’s event report](https://etc.hebut.edu.cn/djgh/zbjs/3498136384204be7a84bb82f3c162db6.htm) dates the event to December 6–8, 2024 and identifies it as a qualifier for the 2025 national competition.
 
-It's not a replacement for the official rules — when it comes to actual matches, the organizing committee's published documents and on-site instructions always take precedence.
+The 2025 “Intelligence+” materials below give context for the design. Competition officials determine which rules apply at each event. These notes describe match requirements. The archived script defaults to a [motor test](../README.md) and may move the robot without a button press.
 
-Referenced rule documents:
+### Reference materials
 
 - `附件2-1-2025年中国大学生工创大赛智能+赛道命题与运行(发布).pdf`
 - `附件2-2-2025年中国大学生工创大赛智能+赛道评分与规则(发布).pdf`
@@ -85,7 +85,7 @@ At the event level, the preliminary score combines task documentation, creative 
 
 | Repository part | Competition role |
 |---|---|
-| `src/robot_control.py` | Main Raspberry Pi control script: GPIO, PWM, I2C gyroscope, serial/gamepad input, motor control, intake/release actuators, autonomous/manual mode transition, and integration debugging. |
+| `src/robot_control.py` | Main Raspberry Pi control script: GPIO, PWM, I2C gyroscope, pygame gamepad input, motor control, intake/release actuators, autonomous/manual mode transition, and integration debugging. |
 | Vision/OpenCV code in `src/robot_control.py` | Camera-based target recognition and target-position estimation used by the autonomous stage. The vision/perception contribution was mainly written by 苏玉轩. |
 | Intake, fan, roller, and release logic | Supports collecting small rescue balls, holding them, and releasing them toward the safety zone. |
 | Red/blue side switch and color thresholds | Supports side draw and target-color differences between red and blue teams. |
@@ -100,11 +100,11 @@ In short, the code is a competition robot integration script, not a desktop demo
 
 ## 赛题背景
 
-这个仓库对应的是 2025 年中国大学生工程实践与创新能力大赛"智能+"赛道的智能救援赛项。这个文件主要是帮你理解赛题背景——知道了赛题，再回头看机器人控制代码、执行机构和机械结构的设计思路，就不会觉得莫名其妙了。
+我们参加的是第十届河北省大学生工程实践与创新能力大赛智能救援赛项。[河北工业大学赛事报道](https://etc.hebut.edu.cn/djgh/zbjs/3498136384204be7a84bb82f3c162db6.htm)记载，本届省赛于 2024 年 12 月 6 日至 8 日举办，同时承担 2025 年国赛选拔。
 
-这不是官方规则的替代品。正式比赛还是以组委会发布的文件和现场说明为准。
+下列 2025 年“智能+”赛道材料用于说明设计背景。具体比赛以组委会发布的规则和现场要求为准。本文描述比赛要求。存档脚本默认进入[电机测试](../README.md)，可能无需按键就让车移动。
 
-参考规则文件：
+### 参考材料
 
 - `附件2-1-2025年中国大学生工创大赛智能+赛道命题与运行(发布).pdf`
 - `附件2-2-2025年中国大学生工创大赛智能+赛道评分与规则(发布).pdf`
@@ -185,7 +185,7 @@ flowchart TB
 
 | 仓库内容 | 比赛中的作用 |
 |---|---|
-| `src/robot_control.py` | 树莓派主控脚本：GPIO、PWM、I2C 陀螺仪、串口/手柄输入、电机控制、吸入/释放执行机构、自主/手动模式切换、联调。 |
+| `src/robot_control.py` | 树莓派主控脚本：GPIO、PWM、I2C 陀螺仪、pygame 手柄输入、电机控制、吸入/释放执行机构、自主/手动模式切换、联调。 |
 | `src/robot_control.py` 中的视觉/OpenCV 代码 | 自主阶段用的摄像头目标识别和位置估计。视觉感知部分主要由苏玉轩编写。 |
 | 吸入、风扇、滚轮和释放逻辑 | 负责收集救援小球、保持住、然后朝安全区方向释放。 |
 | 红蓝边切换和颜色阈值 | 对应抽签决定场地边和目标颜色的差异。 |

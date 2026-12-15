@@ -7,7 +7,7 @@ The rescue robot was built as a four-person competition project. This file recor
 | 王朔 | Mechanical structure fabrication and mechanism bring-up. |
 | 张家毓 | Mechanical structure fabrication and mechanism bring-up. |
 | 苏玉轩 | Vision/perception code, including camera input and OpenCV recognition logic. |
-| 田秉卓 | Non-vision software: Raspberry Pi main control flow, GPIO/I2C/serial interfaces, actuator logic, manual/automatic modes, integration debugging, and repository maintenance. |
+| 田秉卓 | Non-vision software: Raspberry Pi main control flow, GPIO/PWM, I²C sensing, pygame input, actuator logic, manual/automatic modes, integration debugging, and repository maintenance. |
 
 ## Material Map
 
@@ -28,7 +28,7 @@ The repository is a technical record of the original hardware-bound system. It d
 | 王朔 | 机械结构制作与机构调试。 |
 | 张家毓 | 机械结构制作与机构调试。 |
 | 苏玉轩 | 视觉与感知代码，包括摄像头输入和 OpenCV 识别逻辑。 |
-| 田秉卓 | 除视觉代码外的软件：Raspberry Pi 主控流程、GPIO/I2C/串口接口、执行机构逻辑、手动/自动模式、系统联调与仓库维护。 |
+| 田秉卓 | 除视觉代码外的软件：Raspberry Pi 主控流程、GPIO/PWM、I²C 传感器读取、pygame 手柄输入、执行机构逻辑、手动/自动模式、系统联调与仓库维护。 |
 
 ## 材料对应关系
 
