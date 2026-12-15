@@ -88,11 +88,11 @@ At the event level, the preliminary score combines task documentation, creative 
 | `src/robot_control.py` | Main Raspberry Pi control script: GPIO, PWM, I2C gyroscope, pygame gamepad input, motor control, intake/release actuators, autonomous/manual mode transition, and integration debugging. |
 | Vision/OpenCV code in `src/robot_control.py` | Camera-based target recognition and target-position estimation used by the autonomous stage. The vision/perception contribution was mainly written by 苏玉轩. |
 | Intake, fan, roller, and release logic | Supports collecting small rescue balls, holding them, and releasing them toward the safety zone. |
-| Red/blue side switch and color thresholds | Supports side draw and target-color differences between red and blue teams. |
+| Red/blue side switch and color thresholds | The switch reflects the side draw. The archived autonomous setup then sets `side=True` (blue). |
 | `hardware/cad/` | Mechanical parts related to the collection/release path and robot body. Mechanical fabrication and bring-up were mainly handled by 王朔 and 张家毓. |
 | `docs/system-architecture.md` | Higher-level control and data-flow notes. |
 
-In short, the code is a competition robot integration script, not a desktop demo. Its structure reflects the constraints of a three-minute field run: initialize hardware quickly, complete the required autonomous ordinary-target transfer, then keep the robot controllable and mechanically recoverable for the rest of the match.
+The rules require an autonomous transfer. In the [archived control flow](system-architecture.md), `auto_completed` can also be set after a bypass or an early loop exit. That flag alone cannot establish a valid transfer.
 
 ---
 
@@ -188,8 +188,8 @@ flowchart TB
 | `src/robot_control.py` | 树莓派主控脚本：GPIO、PWM、I2C 陀螺仪、pygame 手柄输入、电机控制、吸入/释放执行机构、自主/手动模式切换、联调。 |
 | `src/robot_control.py` 中的视觉/OpenCV 代码 | 自主阶段用的摄像头目标识别和位置估计。视觉感知部分主要由苏玉轩编写。 |
 | 吸入、风扇、滚轮和释放逻辑 | 负责收集救援小球、保持住、然后朝安全区方向释放。 |
-| 红蓝边切换和颜色阈值 | 对应抽签决定场地边和目标颜色的差异。 |
+| 红蓝边切换和颜色阈值 | 按键用于选边。存档中的自主初始化随后将 `side` 固定为 `True`（蓝方）。 |
 | `hardware/cad/` | 收集/释放路径和机器人本体的机械零件。机械结构制作和调试主要由王朔和张家毓负责。 |
 | `docs/system-architecture.md` | 更高层的控制和数据流说明。 |
 
-简单来说，这份代码是竞赛机器人的集成脚本，不是桌面演示。它围绕三分钟比赛的实际约束组织：快速初始化硬件、完成必需的自主普通目标转移，并在剩余时间内保持机器人可控、机构可恢复。
+赛题要求完成自主转移。按[存档中的控制流程](system-architecture.md)，绕过自主阶段或提前退出循环后也可能置位 `auto_completed`。单凭这个标志无法确认转移有效。

@@ -10,7 +10,7 @@ Once the camera spots a ball, how does the robot collect, carry and release it? 
 
 Our four-person team won **Second Prize in Intelligent Rescue** at the 10th Hebei Provincial College Student Engineering Practice and Innovation Ability Competition. The [provincial event held on December 6–8, 2024](https://etc.hebut.edu.cn/djgh/zbjs/3498136384204be7a84bb82f3c162db6.htm) also served as a qualifier for the 2025 national competition.
 
-[Control flow](docs/system-architecture.md) · [Team roles](docs/contribution-scope.md) · [中文说明](#中文说明)
+[Control flow and pseudocode](docs/system-architecture.md) · [Team roles](docs/contribution-scope.md) · [中文说明](#中文说明)
 
 ## Competition Task
 
@@ -18,8 +18,8 @@ Two robots operate on the same field. Each robot must start autonomously, move a
 
 The rules shaped five parts of the match logic.
 
-- The robot starts autonomously and handles the first ordinary target.
-- The red/blue side selection changes the color thresholds.
+- The rules call for an autonomous start and transfer of the first ordinary target.
+- The script has red and blue detection paths. Autonomous setup overwrites the earlier selection with blue.
 - The rules permit manual assistance after the required autonomous transfer.
 - GPIO and PWM coordinate the intake, rollers, fans, storage board and release mechanism.
 - Contact with another robot can interrupt a short match, so the operator needs immediate feedback.
@@ -57,6 +57,8 @@ This diagram shows the match logic. The default debug path skips it. See the [st
 
 The script configures physical pins at module scope. [Both test flags](src/robot_control.py#L34-L36) are enabled, so the program can [skip the button wait](src/robot_control.py#L1374-L1376) and reach a [motor test](src/robot_control.py#L1803-L1822) that commands the drive, waits 1.5 seconds and requests a stop. This describes the code path. It cannot guarantee a physical stop.
 
+The autonomous branch expects a [camera calibration file](src/robot_control.py#L1452-L1455) missing from the archive. In assisted mode the [watchdog](src/robot_control.py#L1652-L1670) and [repeated START presses](src/robot_control.py#L1777-L1779) can request a **system reboot**.
+
 Review the original wiring, GPIO assignments, actuator directions, servo limits, I²C address, gamepad mapping, color thresholds and emergency stop provisions separately. The script depends on the original hardware.
 
 ## Team
@@ -90,13 +92,13 @@ The repository contains mixed-authorship competition material. Apache-2.0 applie
 
 赛题的五个要求影响了程序的设计。
 
-- 机器人自主启动，完成首个普通目标的转移。
-- 红蓝方切换时，程序调整颜色阈值。
+- 赛题要求机器人自主启动并完成首个普通目标的转移。
+- 程序有红蓝两套识别分支。自主阶段初始化时会把先前选边覆盖为蓝方。
 - 比赛规则允许在完成规定的自主转移后使用人工辅助。
 - 程序通过 GPIO 和 PWM 协调进球、滚轮、风扇、舱内挡板和释放机构。
 - 比赛时间短，碰撞后需要尽快恢复，操作员也需要及时看到反馈。
 
-完整赛题背景见 [docs/competition-task.md](docs/competition-task.md)。
+[控制流程伪代码](docs/system-architecture.md) · [赛题背景](docs/competition-task.md) · [团队分工](docs/contribution-scope.md)
 
 ## 控制链路
 
@@ -128,6 +130,8 @@ flowchart LR
 ## 硬件与启动行为
 
 脚本会在模块顶层配置物理引脚。[两个调试开关](src/robot_control.py#L34-L36)均已开启。程序可能[跳过按键等待](src/robot_control.py#L1374-L1376)，进入[电机测试](src/robot_control.py#L1803-L1822)，发出驱动指令、等待 1.5 秒，再请求停止。仅凭源码无法保证实车如期停止。
+
+自主分支所需的[相机标定文件](src/robot_control.py#L1452-L1455)未随仓库提供。人工辅助模式下，[看门狗](src/robot_control.py#L1652-L1670)和[连续按下 START](src/robot_control.py#L1777-L1779)都可能请求**重启树莓派系统**。
 
 程序依赖原车硬件。原车接线、GPIO 分配、执行机构方向、舵机限位、I²C 地址、手柄映射、红蓝方阈值和急停措施都需要单独核实。
 
