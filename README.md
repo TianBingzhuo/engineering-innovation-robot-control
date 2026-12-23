@@ -72,6 +72,10 @@ This was a team competition project. The award and the complete robot belong to 
 | 苏玉轩 | Vision and perception code, including camera and OpenCV recognition logic. |
 | 田秉卓 | Non-vision control software, including GPIO/PWM, I²C sensing, pygame input and mode switching. Integrated the team's modules and maintains this repository. |
 
+## Maintenance and contributions
+
+This competition project is archived. The maintainer has limited time and may use AI tools for documentation updates or code cleanup. Corrections, offline tests and safety improvements are welcome as pull requests and will be reviewed as time permits. Follow the motor warning above and preserve team credits. There is no fixed review or release schedule, and not every pull request can be merged.
+
 ## License And Reuse
 
 The repository contains mixed-authorship competition material. Apache-2.0 applies only where the relevant author has granted that license. Team-authored CAD and the mixed-authorship integrated control script are not automatically relicensed by the repository-level `LICENSE` file. Read [LICENSE_SCOPE.md](LICENSE_SCOPE.md) and [NOTICE](NOTICE) before reuse.
@@ -145,6 +149,10 @@ flowchart LR
 | 张家毓 | 机械结构制作与机构调试。 |
 | 苏玉轩 | 视觉与感知代码，包括摄像头和 OpenCV 识别逻辑。 |
 | 田秉卓 | 非视觉控制程序，包括 GPIO/PWM、I²C 传感器读取、pygame 手柄输入与模式切换。负责整车联调和仓库维护。 |
+
+## 维护与贡献
+
+这是竞赛项目存档。维护者个人时间有限，按需借助 AI 工具修订文档或整理代码。欢迎提交勘误、离线测试和安全改进 PR，维护者会尽量审阅，酌情采纳。请遵守文首的电机启动警告，保留团队署名。回复和发布没有固定时间，也无法保证每个 PR 都会合并。
 
 ## 许可与复用
 
