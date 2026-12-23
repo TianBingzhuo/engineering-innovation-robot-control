@@ -6,6 +6,10 @@
 >
 > 这份存档默认进入电机测试，可能跳过按键等待，直接让车移动。**接有执行机构时，切勿运行或导入该脚本。**
 
+> **许可证变更 · MITNC-1.0**　从本版起，维护者在指定文档中撰写的说明文字由 Apache-2.0 调整为 MITNC-1.0。本次变更不含整份混合控制脚本、CAD、队友贡献、竞赛规则及厂商资料。 [许可全文](LICENSES/LicenseRef-MITNC-1.0.txt) · [范围清单](LICENSE_SCOPE.md)
+>
+> **Licence change · MITNC-1.0**  This release changes the licence from Apache-2.0 to MITNC-1.0 for the maintainer’s own explanatory text in the listed documents. This change excludes the entire mixed-author control script, CAD, teammates’ work, competition rules and vendor resources. [Licence](LICENSES/LicenseRef-MITNC-1.0.txt) · [Scope](LICENSE_SCOPE.md)
+
 Once the camera spots a ball, how does the robot collect, carry and release it? I wrote the non-vision control software on a Raspberry Pi 5 and integrated it with my teammates’ vision module and mechanical systems.
 
 Our four-person team won **Second Prize in Intelligent Rescue** at the 10th Hebei Provincial College Student Engineering Practice and Innovation Ability Competition. The [provincial event held on December 6–8, 2024](https://etc.hebut.edu.cn/djgh/zbjs/3498136384204be7a84bb82f3c162db6.htm) also served as a qualifier for the 2025 national competition.

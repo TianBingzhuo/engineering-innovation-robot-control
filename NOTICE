@@ -15,3 +15,6 @@ The repository contains mixed-authorship source and CAD. Only material whose
 rights holder has granted Apache-2.0 is covered by that license. See
 LICENSE_SCOPE.md for the file-category interpretation. Third-party libraries,
 hardware SDKs, official rules, and vendor materials retain their own terms.
+
+From release-2026.12.23, the original portions identified in LICENSE_SCOPE.md
+are offered under MITNC-1.0. Existing grants and third-party notices remain in force.
